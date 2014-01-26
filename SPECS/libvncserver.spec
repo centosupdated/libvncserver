@@ -6,7 +6,7 @@
 Summary: Library to make writing a vnc server easy
 Name:    libvncserver
 Version: 0.9.9
-Release: 7.2%{?dist}
+Release: 9%{?dist}
 # NOTE: --with-tightvnc-filetransfer => GPLv2
 License: GPLv2+
 Group:   System Environment/Libraries
@@ -134,6 +134,12 @@ rm -rf %{buildroot}
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.9.9-9
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.9.9-8
+- Mass rebuild 2013-12-27
+
 * Tue Jul 23 2013 Petr Pisar <ppisar@redhat.com> - 0.9.9-7.2
 - Specify dependencies on libpng and libgcrypt (bug #852660)
 
