@@ -6,7 +6,7 @@
 Summary: Library to make writing a vnc server easy
 Name:    libvncserver
 Version: 0.9.9
-Release: 9%{?dist}.1
+Release: 11%{?dist}
 # NOTE: --with-tightvnc-filetransfer => GPLv2
 License: GPLv2+
 Group:   System Environment/Libraries
@@ -20,16 +20,21 @@ Patch1: LibVNCServer-0.9.9-system_minilzo.patch
 Patch2: libvncserver-0.9.1-multilib.patch
 # pkgconfig love (upstreamable)
 Patch3: LibVNCServer-0.9.9-pkgconfig.patch
-# Fix CVE-2014-6051, bug #1157670
+# Fix CVE-2014-6051, bug #1157671
 Patch4: LibVNCServer-0.9.10-CVE-2014-6051.patch
-# Fix CVE-2014-6052, bug #1157670
+# Fix CVE-2014-6052, bug #1157671
 Patch5: LibVNCServer-0.9.9-CVE-2014-6052.patch
-# Fix CVE-2014-6053, bug #1157670
+# Fix CVE-2014-6053, bug #1157671
 Patch6: LibVNCServer-0.9.10-CVE-2014-6053.patch
-# Fix CVE-2014-6054, bug #1157670
+# Fix CVE-2014-6054, bug #1157671
 Patch7: LibVNCServer-0.9.10-CVE-2014-6054.patch
-# Fix CVE-2014-6055, bug #1157670
+# Fix CVE-2014-6055, bug #1157671
 Patch8: LibVNCServer-0.9.10-CVE-2014-6055.patch
+# Fix a crash in the VNC server library on connecting an IPv4 client if the
+# server could not start listening on an IPv6 socket, bug #1314814, in upstream
+# after 0.9.9,
+# <https://sourceforge.net/p/libvncserver/mailman/message/29358128/>
+Patch9: LibVNCServer-0.9.9-libvncserver-sockets.c-do-not-segfault-when-listenSo.patch
 
 # upstream name
 Obsoletes: LibVNCServer < 0.9.1
@@ -81,6 +86,7 @@ rm -f common/lzodefs.h common/lzoconf.h commmon/minilzo.h common/minilzo.c
 %patch6 -p1
 %patch7 -p1
 %patch8 -p1
+%patch9 -p1
 
 # fix encoding
 for file in AUTHORS ChangeLog ; do
@@ -149,16 +155,20 @@ rm -rf %{buildroot}
 
 
 %changelog
-* Fri Oct 31 2014 Petr Pisar <ppisar@redhat.com> - 0.9.9-9.1
-- Fix CVE-2014-6051 (integer overflow in screen size handling) (bug #1157670)
+* Fri Sep 15 2017 Petr Pisar <ppisar@redhat.com> - 0.9.9-11
+- Fix a crash in the VNC server library on connecting an IPv4 client if the
+  server could not start listening on an IPv6 socket (bug #1314814)
+
+* Fri Oct 31 2014 Petr Pisar <ppisar@redhat.com> - 0.9.9-10
+- Fix CVE-2014-6051 (integer overflow in screen size handling) (bug #1157671)
 - Fix CVE-2014-6052 (NULL pointer dereference in framebuffer setup)
-  (bug #1157670)
+  (bug #1157671)
 - Fix CVE-2014-6053 (NULL pointer dereference in ClientCutText message
-  handling) (bug #1157670)
+  handling) (bug #1157671)
 - Fix CVE-2014-6054 (server divide-by-zero in scaling factor handling)
-  (bug #1157670)
+  (bug #1157671)
 - Fix CVE-2014-6055 (server stacked-based buffer overflow in file transfer
-  handling) (bug #1157670)
+  handling) (bug #1157671)
 
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.9.9-9
 - Mass rebuild 2014-01-24
