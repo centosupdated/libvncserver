@@ -1,7 +1,7 @@
 Summary:    Library to make writing a VNC server easy
 Name:       libvncserver
 Version:    0.9.11
-Release:    9%{?dist}
+Release:    13%{?dist}
 
 # NOTE: --with-filetransfer => GPLv2
 License:    GPLv2+
@@ -15,6 +15,10 @@ Patch4: 0040-Ensure-compatibility-with-gtk-vnc-0.7.0.patch
 # https://github.com/LibVNC/libvncserver/pull/234
 Patch10: 0001-libvncserver-Add-API-to-add-custom-I-O-entry-points.patch
 Patch11: 0002-libvncserver-Add-channel-security-handlers.patch
+
+## Add API needed by gnome-remote-desktop to handle settings changes
+# rhbz#1684729
+Patch12: 0001-auth-Add-API-to-unregister-built-in-security-handler.patch
 
 ## downstream patches
 Patch100:     libvncserver-0.9.11-system_minilzo.patch
@@ -86,6 +90,8 @@ developing applications that use %{name}.
 
 %patch10 -p1
 %patch11 -p1
+
+%patch12 -p1
 
 %patch100 -p1 -b .system_minilzo
 # Nuke bundled minilzo
@@ -161,6 +167,22 @@ make -C test test ||:
 
 
 %changelog
+* Thu Nov 28 2019 Jonas Ådahl <jadahl@redhat.com> - 0.9.11-13
+- Manually apply new patch
+  Resolves: #1684729
+
+* Wed Nov 27 2019 Jonas Ådahl <jadahl@redhat.com> - 0.9.11-12
+- Add API needed by gnome-remote-desktop to handle settings changes
+  Resolves: #1684729
+
+* Wed Nov 27 2019 Tomas Pelka <tpelka@redhat.com> - 0.9.11-11
+- Enable gating through gnome-remote-desktop for now
+  Resolves: #1765448
+
+* Wed Nov 27 2019 Jonas Ådahl <jadahl@redhat.com> - 0.9.11-10
+- Update TLS security type enablement patches
+  Resolves: #1765448
+
 * Thu Jan 10 2019 Petr Pisar <ppisar@redhat.com> - 0.9.11-9
 - Fix CVE-2018-15127 (Heap out-of-bounds write in
   rfbserver.c:rfbProcessFileTransferReadBuffer()) (bug #1662997)
