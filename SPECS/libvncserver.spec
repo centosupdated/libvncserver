@@ -6,7 +6,7 @@
 Summary: Library to make writing a vnc server easy
 Name:    libvncserver
 Version: 0.9.9
-Release: 13%{?dist}
+Release: 14%{?dist}
 # NOTE: --with-tightvnc-filetransfer => GPLv2
 License: GPLv2+
 Group:   System Environment/Libraries
@@ -40,12 +40,16 @@ Patch10:    libvncserver-0.9.11-Validate-client-cut-text-length.patch
 # 2/2 Fix CVE-2018-7225, bug #1548441
 Patch11:    libvncserver-0.9.11-Limit-client-cut-text-length-to-1-MB.patch
 # Fix CVE-2018-15127 (Heap out-of-bounds write in
-# rfbserver.c:rfbProcessFileTransferReadBuffer()), bug #1662995, upstream bugs
+# rfbserver.c:rfbProcessFileTransferReadBuffer()), bug #1662996, upstream bugs
 # <https://github.com/LibVNC/libvncserver/issues/243>
 # <https://github.com/LibVNC/libvncserver/issues/273>
 # <https://github.com/LibVNC/libvncserver/issues/276>
 # fixed in upstream after 0.9.12
 Patch12:    libvncserver-0.9.11-Fix-CVE-2018-15127-Heap-out-of-bounds-write-in-rfbse.patch
+# Fix CVE-2019-15690 (an integer overflow in HandleCursorShape() in a client),
+# bug #1814339, <https://github.com/LibVNC/libvncserver/issues/275>,
+# in upstream after 0.9.12
+Patch13:    libvncserver-0.9.11-libvncclient-cursor-limit-width-height-input-values.patch
 
 # upstream name
 Obsoletes: LibVNCServer < 0.9.1
@@ -101,6 +105,7 @@ rm -f common/lzodefs.h common/lzoconf.h commmon/minilzo.h common/minilzo.c
 %patch10 -p1
 %patch11 -p1
 %patch12 -p1
+%patch13 -p1
 
 # fix encoding
 for file in AUTHORS ChangeLog ; do
@@ -169,9 +174,13 @@ rm -rf %{buildroot}
 
 
 %changelog
+* Wed Mar 18 2020 Petr Pisar <ppisar@redhat.com> - 0.9.9-14
+- Fix CVE-2019-15690 (an integer overflow in HandleCursorShape() in a client)
+  (bug #1814339)
+
 * Thu Jan 10 2019 Petr Pisar <ppisar@redhat.com> - 0.9.9-13
 - Fix CVE-2018-15127 (Heap out-of-bounds write in
-  rfbserver.c:rfbProcessFileTransferReadBuffer()) (bug #1662995)
+  rfbserver.c:rfbProcessFileTransferReadBuffer()) (bug #1662996)
 
 * Mon Feb 26 2018 Petr Pisar <ppisar@redhat.com> - 0.9.9-12
 - Fix CVE-2018-7225 (improper client cut text length sanitization) (bug #1548441)
