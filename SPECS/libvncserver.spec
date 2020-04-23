@@ -1,7 +1,7 @@
 Summary:    Library to make writing a VNC server easy
 Name:       libvncserver
 Version:    0.9.11
-Release:    13%{?dist}
+Release:    14%{?dist}
 
 # NOTE: --with-filetransfer => GPLv2
 License:    GPLv2+
@@ -37,6 +37,10 @@ Patch105:     libvncserver-0.9.11-Limit-client-cut-text-length-to-1-MB.patch
 # <https://github.com/LibVNC/libvncserver/issues/276>
 # fixed in upstream after 0.9.12
 Patch106:     libvncserver-0.9.11-Fix-CVE-2018-15127-Heap-out-of-bounds-write-in-rfbse.patch
+# Fix CVE-2019-15690 (an integer overflow in HandleCursorShape() in a client),
+# bug #1814343, <https://github.com/LibVNC/libvncserver/issues/275>,
+# in upstream after 0.9.12
+Patch107:     libvncserver-0.9.11-libvncclient-cursor-limit-width-height-input-values.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -108,6 +112,7 @@ developing applications that use %{name}.
 %patch104 -p1
 %patch105 -p1
 %patch106 -p1
+%patch107 -p1
 
 # Fix encoding
 for file in ChangeLog ; do
@@ -167,6 +172,10 @@ make -C test test ||:
 
 
 %changelog
+* Wed Mar 18 2020 Petr Pisar <ppisar@redhat.com> - 0.9.11-14
+- Fix CVE-2019-15690 (an integer overflow in HandleCursorShape() in a client)
+  (bug #1814343)
+
 * Thu Nov 28 2019 Jonas Ådahl <jadahl@redhat.com> - 0.9.11-13
 - Manually apply new patch
   Resolves: #1684729
