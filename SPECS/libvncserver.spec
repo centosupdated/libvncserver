@@ -6,7 +6,7 @@
 Summary: Library to make writing a vnc server easy
 Name:    libvncserver
 Version: 0.9.9
-Release: 14%{?dist}
+Release: 14%{?dist}.1
 # NOTE: --with-tightvnc-filetransfer => GPLv2
 License: GPLv2+
 Group:   System Environment/Libraries
@@ -47,9 +47,17 @@ Patch11:    libvncserver-0.9.11-Limit-client-cut-text-length-to-1-MB.patch
 # fixed in upstream after 0.9.12
 Patch12:    libvncserver-0.9.11-Fix-CVE-2018-15127-Heap-out-of-bounds-write-in-rfbse.patch
 # Fix CVE-2019-15690 (an integer overflow in HandleCursorShape() in a client),
-# bug #1814339, <https://github.com/LibVNC/libvncserver/issues/275>,
+# bug #1814745, <https://github.com/LibVNC/libvncserver/issues/275>,
 # in upstream after 0.9.12
 Patch13:    libvncserver-0.9.11-libvncclient-cursor-limit-width-height-input-values.patch
+# https://github.com/LibVNC/libvncserver/commit/8f544bd276fcabc52d3816fb0814229805c8d198
+Patch14:    libvncserver-0.9.9-Work-around-a-gcc-bug-with-anonymous-structs-and-uni.patch
+# https://github.com/LibVNC/libvncserver/issues/81
+Patch15:    libvncserver-0.9.9-fix-for-issue-81.patch
+# https://github.com/LibVNC/libvncserver/commit/aac95a9dcf4bbba87b76c72706c3221a842ca433
+Patch16:     libvncserver-0.9.9-CVE-2017-18922.patch
+# https://github.com/LibVNC/libvncserver/pull/308
+Patch17:     libvncserver-0.9.11-CVE-2019-20840.patch
 
 # upstream name
 Obsoletes: LibVNCServer < 0.9.1
@@ -106,6 +114,10 @@ rm -f common/lzodefs.h common/lzoconf.h commmon/minilzo.h common/minilzo.c
 %patch11 -p1
 %patch12 -p1
 %patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
 
 # fix encoding
 for file in AUTHORS ChangeLog ; do
@@ -174,9 +186,13 @@ rm -rf %{buildroot}
 
 
 %changelog
+* Wed Jul 29 2020 Michael Catanzaro <mcatanzaro@redhat.com> - 0.9.9-14.1
+- Fix CVE-2017-18922
+  Resolves: #1852509
+
 * Wed Mar 18 2020 Petr Pisar <ppisar@redhat.com> - 0.9.9-14
 - Fix CVE-2019-15690 (an integer overflow in HandleCursorShape() in a client)
-  (bug #1814339)
+  (bug #1814745)
 
 * Thu Jan 10 2019 Petr Pisar <ppisar@redhat.com> - 0.9.9-13
 - Fix CVE-2018-15127 (Heap out-of-bounds write in
