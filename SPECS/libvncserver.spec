@@ -1,7 +1,7 @@
 Summary:    Library to make writing a VNC server easy
 Name:       libvncserver
 Version:    0.9.11
-Release:    14%{?dist}
+Release:    15%{?dist}.1
 
 # NOTE: --with-filetransfer => GPLv2
 License:    GPLv2+
@@ -41,6 +41,10 @@ Patch106:     libvncserver-0.9.11-Fix-CVE-2018-15127-Heap-out-of-bounds-write-in
 # bug #1814343, <https://github.com/LibVNC/libvncserver/issues/275>,
 # in upstream after 0.9.12
 Patch107:     libvncserver-0.9.11-libvncclient-cursor-limit-width-height-input-values.patch
+# https://github.com/LibVNC/libvncserver/commit/aac95a9dcf4bbba87b76c72706c3221a842ca433
+Patch108:     libvncserver-0.9.11-CVE-2017-18922.patch
+# https://github.com/LibVNC/libvncserver/pull/308
+Patch109:     libvncserver-0.9.11-CVE-2019-20840.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -113,6 +117,8 @@ developing applications that use %{name}.
 %patch105 -p1
 %patch106 -p1
 %patch107 -p1
+%patch108 -p1
+%patch109 -p1
 
 # Fix encoding
 for file in ChangeLog ; do
@@ -172,6 +178,14 @@ make -C test test ||:
 
 
 %changelog
+* Tue Jul 28 2020 Michael Catanzaro <mcatanzaro@redhat.com> - 0.9.11-15.1
+- Fix NVR
+  Related: #1852356
+
+* Mon Jul 27 2020 Michael Catanzaro <mcatanzaro@redhat.com> - 0.9.11-15
+- Fix CVE-2017-18922
+  Resolves: #1852356
+
 * Wed Mar 18 2020 Petr Pisar <ppisar@redhat.com> - 0.9.11-14
 - Fix CVE-2019-15690 (an integer overflow in HandleCursorShape() in a client)
   (bug #1814343)
