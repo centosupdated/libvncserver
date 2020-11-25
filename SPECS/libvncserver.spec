@@ -1,7 +1,7 @@
 Summary:    Library to make writing a VNC server easy
 Name:       libvncserver
 Version:    0.9.11
-Release:    16%{?dist}
+Release:    17%{?dist}
 
 # NOTE: --with-filetransfer => GPLv2
 License:    GPLv2+
@@ -53,6 +53,8 @@ Patch111:     libvncserver-0.9.11-CVE-2018-21247.patch
 Patch112:     libvncserver-0.9.11-CVE-2020-14405.patch
 # https://github.com/LibVNC/libvncserver/pull/416
 Patch113:     libvncserver-0.9.11-CVE-2020-14397.patch
+# https://github.com/LibVNC/libvncserver/issues/409
+Patch114:     libvncserver-0.9.11-CVE-2020-25708.patch
 
 BuildRequires:  autoconf
 BuildRequires:  automake
@@ -160,6 +162,10 @@ make -C test test ||:
 
 
 %changelog
+* Tue Nov 24 2020 Michael Catanzaro <mcatanzaro@redhat.com> - 0.9.11-17
+- Fix CVE-2020-25708
+  Resolves: #1898078
+
 * Tue Nov 03 2020 Michael Catanzaro <mcatanzaro@redhat.com> - 0.9.11-16
 - Fix CVE-2019-20839
   Resolves: #1851032
